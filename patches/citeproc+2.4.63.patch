@@ -1,0 +1,73 @@
+diff --git a/node_modules/citeproc/citeproc_commonjs.js b/node_modules/citeproc/citeproc_commonjs.js
+index 42f0b50..53b90e3 100644
+--- a/node_modules/citeproc/citeproc_commonjs.js
++++ b/node_modules/citeproc/citeproc_commonjs.js
+@@ -20954,15 +20954,15 @@ CSL.Util.outputNumericField = function(state, varname, itemID) {
+ CSL.Util.PageRangeMangler = {};
+ 
+ CSL.Util.PageRangeMangler.getFunction = function (state, rangeType) {
+-    var rangerex, pos, len, stringify, listify, expand, minimize, minimize_internal, chicago15, chicago16, lst, m, b, e, ret, begin, end, ret_func;
++    var rangerex, stringify, listify, expand, minimize, minimize_internal, chicago15, chicago16, ret_func;
+     
+     var range_delimiter = state.getTerm(rangeType + "-range-delimiter");
+ 
+     rangerex = /([0-9]*[a-zA-Z]+0*)?([0-9]+[a-z]*)\s*(?:\u2013|-)\s*([0-9]*[a-zA-Z]+0*)?([0-9]+[a-z]*)/;
+ 
+     stringify = function (lst) {
+-        len = lst.length;
+-        for (pos = 1; pos < len; pos += 2) {
++        var len = lst.length;
++        for (var pos = 1; pos < len; pos += 2) {
+             if ("object" === typeof lst[pos]) {
+                 lst[pos] = lst[pos].join("");
+             }
+@@ -20973,7 +20973,7 @@ CSL.Util.PageRangeMangler.getFunction = function (state, rangeType) {
+     };
+ 
+     listify = function (str) {
+-        var m, lst, ret;
++        var m, lst, ret, pos, len;
+         // Normalized delimiter form, for use in regexps
+         var hyphens = "\\s+\\-\\s+";
+         // Normalize delimiters to hyphen wrapped in single spaces
+@@ -21000,6 +21000,7 @@ CSL.Util.PageRangeMangler.getFunction = function (state, rangeType) {
+     };
+ 
+     expand = function (str) {
++        var lst, len, pos, m;
+         str = "" + str;
+         lst = listify(str);
+         len = lst.length;
+@@ -21024,7 +21025,7 @@ CSL.Util.PageRangeMangler.getFunction = function (state, rangeType) {
+     };
+ 
+     minimize = function (lst, minchars, isyear) {
+-        len = lst.length;
++        var len = lst.length;
+         for (var i = 1, ilen = lst.length; i < ilen; i += 2) {
+             if ("object" === typeof lst[i]) {
+                 lst[i][3] = minimize_internal(lst[i][1], lst[i][3], minchars, isyear);
+@@ -21037,6 +21038,7 @@ CSL.Util.PageRangeMangler.getFunction = function (state, rangeType) {
+     };
+ 
+     minimize_internal = function (begin, end, minchars, isyear) {
++        var b, e, ret;
+         if (!minchars) {
+             minchars = 0;
+         }
+@@ -21063,6 +21065,7 @@ CSL.Util.PageRangeMangler.getFunction = function (state, rangeType) {
+     };
+ 
+     chicago15 = function (lst) {
++        var len, pos, m, begin, end;
+         len = lst.length;
+         for (pos = 1; pos < len; pos += 2) {
+             if ("object" === typeof lst[pos]) {
+@@ -21083,6 +21086,7 @@ CSL.Util.PageRangeMangler.getFunction = function (state, rangeType) {
+     };
+ 
+     chicago16 = function (lst) {
++        var len, pos, m, begin, end, e;
+         len = lst.length;
+         for (pos = 1; pos < len; pos += 2) {
+             if ("object" === typeof lst[pos]) {
